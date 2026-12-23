@@ -1,8 +1,8 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <title>Квартира · 51,6 м²</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;font:14px Arial,sans-serif;color:#233c38;background:radial-gradient(ellipse at 50% 40%,#faf9f5,#dfdfd8)}
-canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+canvas{position:fixed;inset:0;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 header,footer,#labels,#pad{position:fixed;z-index:2}header{inset:24px 28px auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 strong{font-size:23px;letter-spacing:-.7px}small{display:block;margin-top:5px;color:#596763}
 nav,#pad{display:flex;padding:5px;border-radius:16px;background:#fffffff2;box-shadow:0 4px 18px #37393215;pointer-events:auto}
@@ -12,15 +12,53 @@ footer{bottom:19px;width:100%;display:grid;justify-items:center;gap:12px;pointer
 #tip{font-size:13px;background:#f8f8f1db;padding:6px 12px;border-radius:10px}
 #labels{pointer-events:none;inset:0}span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#fffffff0;border-radius:9px;padding:7px 10px;box-shadow:0 2px 9px #1112;text-align:center;font-size:13px}b{display:block;margin-top:3px}
 [hidden]{display:none!important}#pad{bottom:110px;left:50%;transform:translateX(-50%);touch-action:none}
-@media(max-width:720px){header{inset:14px 0 auto;flex-direction:column;gap:10px;text-align:center}strong{font-size:18px}button,select{font-size:12px;padding:10px}span{font-size:10px;padding:4px}#tip{font-size:11px;text-align:center}footer{bottom:10px}}
 body.walk header>div{background:#fffffff0;padding:9px 14px;border-radius:14px}
 body.walk strong{font-size:16px}
+
+#stick{display:none}
+body{min-height:100dvh;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+button,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:760px),(max-height:540px),(pointer:coarse){
+ :root{--top:max(10px,env(safe-area-inset-top));--bottom:max(10px,env(safe-area-inset-bottom));--left:max(10px,env(safe-area-inset-left));--right:max(10px,env(safe-area-inset-right))}
+ header{inset:var(--top) var(--right) auto var(--left);flex-direction:column;gap:12px}
+ header>div{text-align:center;padding-top:5px}
+ strong{font-size:19px}
+ small{font-size:12px}
+ body.walk header>div,#pad{display:none}
+ nav{padding:4px;gap:3px;box-shadow:0 3px 14px #253c381c}
+ #modes,footer nav{width:min(100%,410px)}
+ button,select{flex:1;min-width:0;min-height:44px;padding:0 4px;font-size:clamp(12px,3.55vw,15px);white-space:nowrap}
+ #reset{flex:0 0 44px;font-size:0}
+ #reset:after{content:'↺';font:26px Arial}
+ #rooms{flex:2.1;font-size:16px;max-width:56%}
+ footer{bottom:var(--bottom);padding:0 var(--right) 0 var(--left);gap:10px}
+ #tip{order:-1;font-size:12px;text-align:center;padding:6px 9px}
+ body.walk #tip{position:fixed;right:var(--right);bottom:calc(var(--bottom) + 77px);max-width:48%}
+ body.walk #stick{display:grid;place-items:center;position:fixed;z-index:3;left:calc(var(--left) + 12px);bottom:calc(var(--bottom) + 72px);width:116px;height:116px;border:2px solid #fff9;border-radius:50%;background:#193b3740;touch-action:none;box-shadow:0 2px 12px #0002}
+ #stick i{border-radius:50%;background:#fffffff5;width:52px;height:52px;box-shadow:0 3px 10px #0003;pointer-events:none}
+ #stick i:before{content:'✥';display:grid;place-items:center;height:100%;font-size:24px;color:#245a50}
+ #labels{overflow:hidden;top:0}
+ span{font-size:clamp(10px,2.95vw,13px);padding:5px 6px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ header>div,#tip{display:none}
+ header{align-items:flex-start}
+ #modes{width:135px;flex-direction:column}
+ footer{width:auto;right:var(--right);padding:0}
+ footer nav{width:127px;flex-direction:column}
+ button{font-size:13px}
+ body.walk #modes{width:310px;flex-direction:row}
+ body.walk footer nav{flex-direction:row;width:min(60vw,340px)}
+ body.walk #stick{bottom:var(--bottom);width:104px;height:104px}
+ span{font-size:10px;padding:4px}
+}
 </style>
 <header><div><strong>Квартира · 51,6 м² по плану</strong><small>До полотна 2,95 м · вход в кухню-гостиную 1,6 м</small></div>
 <nav id="modes"><button class="active">3D-обзор</button><button>План сверху</button><button>Прогулка</button></nav></header>
 <div id="labels"></div>
 <footer><nav><button id="height">Поднять стены</button><button id="furniture" class="active">Мебель</button><button id="names">Подписи</button>
-<select id="rooms" hidden aria-label="Перейти в помещение"><option>Прихожая</option><option>Спальня</option><option>Гостиная</option><option>Ванная</option><option>Лоджия</option><option>Кухня</option><option>Шкаф в спальне</option><option>Санузел</option><option>Потолок</option><option>Шкаф в прихожей</option><option>Пенал</option></select><button id="reset">Сбросить вид</button></nav><div id="tip"></div></footer>
+<select id="rooms" hidden aria-label="Перейти в помещение"><option>Прихожая</option><option>Спальня</option><option>Гостиная</option><option>Ванная</option><option>Лоджия</option><option>Кухня</option><option>Шкаф в спальне</option><option>Санузел</option><option>Потолок</option><option>Шкаф в прихожей</option><option>Пенал</option></select><button id="reset" aria-label="Сбросить вид">Сбросить вид</button></nav><div id="tip"></div></footer>
+<div id="stick" aria-label="Джойстик движения"><i></i></div>
 <nav id="pad" hidden><button>←</button><button>↑</button><button>↓</button><button>→</button></nav>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -435,14 +473,16 @@ const T=THREE, scene=new T.Scene(), renderer=new T.WebGLRenderer({antialias:true
 furnish(T,blocks)
 const shapes=furnitureShapes(T)
 document.body.append(renderer.domElement)
-renderer.setPixelRatio(Math.min(2,devicePixelRatio))
+const mobile=matchMedia('(max-width:760px),(max-height:540px),(pointer:coarse)')
+renderer.setPixelRatio(Math.min(mobile.matches?1.5:2,devicePixelRatio))
+renderer.shadowMap.autoUpdate=false
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 const sun=new T.DirectionalLight(0xffefd7,2.1)
 sun.position.set(-5,9,-7)
 sun.castShadow=true
 Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.1,far:30})
-sun.shadow.mapSize.set(2048,2048)
+sun.shadow.mapSize.setScalar(mobile.matches?1024:2048)
 sun.shadow.normalBias=.012
 const ambient=new T.HemisphereLight(0xfffaff,0xe1d6c6,1.85)
 scene.add(sun,ambient)
@@ -511,6 +551,7 @@ const target=new T.Vector3(), presets=[
  [363,702,-2.5,-.29],[240,540,2.52],[158,815,2.18,-.60],[450,798,0,.42],[221,832,-1.62,-.13],[117,824,-2.36,-.24]
 ]
 function reset(){
+ releaseStick()
  const [x,z,r,tilt=-.32]=presets[el('rooms').selectedIndex]
  eyes.position.set(X(x),1.8,Z(z))
  yaw=mode===2?r:mode===1?0:.32
@@ -523,11 +564,15 @@ function render(){
  const cam=mode===2?eyes:ortho
  if(mode===2){
   eyes.aspect=w/h
+  eyes.fov=mobile.matches&&h>w?94:76
   eyes.rotation.set(pitch,yaw,0,'YXZ')
  }else{
-  const margin=w<720?235:214
-  const side=mode===1?10:12.45
-  span=Math.max(side*h/w, (mode===1?10.3:12)*h/Math.max(180,h-margin))/zoom
+  const landscape=mobile.matches&&w>h&&h<=540
+  const side=mode===1?9.25:11.05
+  const height=mode===1?10.3:12
+  const availableWidth=landscape?Math.max(180,w-305):w
+  const availableHeight=landscape?h-16:h-(mobile.matches?268:214)
+  span=Math.max(side*h/availableWidth,height*h/Math.max(165,availableHeight))/zoom
   ortho.top=span/2;ortho.bottom=-span/2;ortho.right=span*w/h/2;ortho.left=-ortho.right
   ortho.position.setFromSphericalCoords(22,Math.PI/2-pitch,yaw).add(target)
   ortho.lookAt(target)
@@ -540,6 +585,7 @@ function render(){
  }
 }
 function update(){
+ renderer.shadowMap.needsUpdate=true
  const walk=mode===2,cut=mode===1||!walk&&!full
  document.body.classList.toggle('walk',walk)
  lightGroup.visible=skyline.visible=walk;ground.visible=!walk
@@ -565,11 +611,12 @@ function update(){
  })
  caps.forEach(m=>m.visible=cut)
  el('height').hidden=mode!==0
- el('height').textContent=full?'Срезать стены':'Поднять стены'
+ el('height').classList.toggle('active',mobile.matches&&full)
+ el('height').textContent=mobile.matches?'Стены':full?'Срезать стены':'Поднять стены'
  el('names').hidden=walk;el('names').classList.toggle('active',show)
  el('labels').hidden=walk||!show
  el('rooms').hidden=el('pad').hidden=!walk
- el('tip').textContent=['Тяните для вращения · Колесо для масштаба · Правая кнопка для сдвига','Тяните для сдвига · Колесо для масштаба','Тяните для осмотра · WASD или стрелки для движения'][mode]
+ el('tip').textContent=mobile.matches?['Один палец — поворот · Два — масштаб и сдвиг','Сдвигайте план и разводите пальцы для увеличения','Ведите пальцем для осмотра'][mode]:['Тяните для вращения · Колесо для масштаба · Правая кнопка для сдвига','Тяните для сдвига · Колесо для масштаба','Тяните для осмотра · WASD или стрелки для движения'][mode]
  Array.from(el('modes').children).forEach((btn,i)=>btn.classList.toggle('active',mode===i))
  render()
 }
@@ -585,6 +632,28 @@ el('furniture').onclick=()=>{
 }
 el('names').onclick=()=>{show=!show;update()}
 el('reset').onclick=el('rooms').onchange=reset
+const stick=el('stick'), movement=new T.Vector2()
+let activeFinger=null
+function releaseStick(){
+ activeFinger=null
+ movement.set(0,0)
+ stick.firstElementChild.style.transform=''
+}
+function steer(e){
+ if(activeFinger!==e.pointerId)return
+ const rect=stick.getBoundingClientRect()
+ const radius=(rect.width-52)/2
+ movement.set(e.clientX-rect.left-rect.width/2,e.clientY-rect.top-rect.height/2).divideScalar(radius).clampLength(0,1)
+ stick.firstElementChild.style.transform='translate('+movement.x*radius+'px,'+movement.y*radius+'px)'
+}
+stick.onpointerdown=e=>{
+ if(activeFinger!==null)return
+ activeFinger=e.pointerId
+ stick.setPointerCapture(activeFinger)
+ steer(e)
+}
+stick.onpointermove=steer
+stick.onlostpointercapture=stick.onpointercancel=e=>{if(activeFinger===e.pointerId)releaseStick()}
 const canvas=renderer.domElement, points=new Map()
 canvas.oncontextmenu=e=>e.preventDefault()
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,e)}
@@ -597,7 +666,17 @@ canvas.onpointermove=e=>{
  points.set(e.pointerId,e)
  if(points.size===2){
   const second=[...points.values()].find(p=>p!==e)
-  if(mode!==2)magnify(distance(e,second)/Math.max(1,distance(prev,second)))
+  if(mode===2)return
+  const oldSpan=span
+  const ratio=distance(e,second)/Math.max(1,distance(prev,second))
+  const nextZoom=T.MathUtils.clamp(zoom*ratio,.55,6)
+  const nextSpan=oldSpan*zoom/nextZoom
+  const dx=((prev.clientX+second.clientX-innerWidth)*oldSpan-(e.clientX+second.clientX-innerWidth)*nextSpan)/(2*innerHeight)
+  const dy=((e.clientY+second.clientY-innerHeight)*nextSpan-(prev.clientY+second.clientY-innerHeight)*oldSpan)/(2*innerHeight)
+  target.addScaledVector(new T.Vector3().setFromMatrixColumn(ortho.matrix,0),dx)
+  target.addScaledVector(new T.Vector3().setFromMatrixColumn(ortho.matrix,1),dy)
+  zoom=nextZoom
+  render()
   return
  }
  const dx=e.clientX-prev.clientX,dy=e.clientY-prev.clientY
@@ -617,7 +696,7 @@ function free(x,z){
 }
 window.onkeydown=e=>keys.add(e.code)
 window.onkeyup=e=>keys.delete(e.code)
-window.onblur=()=>keys.clear()
+window.onblur=()=>{keys.clear();releaseStick();points.clear()}
 Array.from(el('pad').children).forEach((btn,i)=>{
  const key=['KeyA','KeyW','KeyS','KeyD'][i]
  btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);keys.add(key)}
@@ -626,9 +705,9 @@ Array.from(el('pad').children).forEach((btn,i)=>{
 let previous=0
 function step(now){
  const dt=Math.min(.05,(now-previous)/1000);previous=now
- if(mode===2&&keys.size){
+ if(mode===2&&(keys.size||movement.lengthSq()>.01)){
   const down=(a,b)=>Number(keys.has(a)||keys.has(b))
-  const f=down('KeyW','ArrowUp')-down('KeyS','ArrowDown'),s=down('KeyD','ArrowRight')-down('KeyA','ArrowLeft')
+  const f=down('KeyW','ArrowUp')-down('KeyS','ArrowDown')-movement.y,s=down('KeyD','ArrowRight')-down('KeyA','ArrowLeft')+movement.x
   const p=eyes.position,v=dt*1.85/Math.max(1,Math.hypot(f,s))
   const x=p.x+v*(s*Math.cos(yaw)-f*Math.sin(yaw)),z=p.z-v*(f*Math.cos(yaw)+s*Math.sin(yaw))
   if(free(x,p.z))p.x=x
@@ -637,7 +716,6 @@ function step(now){
  }
  requestAnimationFrame(step)
 }
-window.onresize=()=>{renderer.setSize(innerWidth,innerHeight);render()}
+window.onresize=()=>{releaseStick();renderer.setSize(innerWidth,innerHeight);update()}
 renderer.setSize(innerWidth,innerHeight);reset();update();requestAnimationFrame(step)
 </script></html>
-
